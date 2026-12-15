@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dias Fretes e Transportes | Fretes em Patos e região</title>
+<meta name="description" content="Fretes em Patos e viagens para outras cidades. Transporte de móveis, eletrodomésticos e materiais de construção com a Saveiro da Dias Fretes e Transportes.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><nav>
+<a class="marca" href="#inicio"><strong>DIAS</strong><small>FRETES E TRANSPORTES</small></a>
+<a href="#servicos">Serviços</a><a href="#area">Área de atendimento</a>
+<a class="mapa" href="https://share.google/yfYocOwjczIcWWujT" target="_blank" rel="noopener">Google Maps ↗</a>
+</nav></header>
+<main id="inicio">
+<section class="hero">
+<div>
+<div class="tag"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Patos e região</div>
+<h1>Seu frete em<br>Patos<span> e além.</span></h1>
+<p>Vai levar um sofá, uma geladeira ou material de construção? Combine a retirada e a entrega direto com a Dias Fretes e Transportes.</p>
+<button class="cta" onclick="document.querySelector('dialog').showModal()">Pedir orçamento <b>→</b></button>
+</div>
+<figure aria-label="Fotos de fretes realizados">
+<img width="900" height="900" src="fotos/cadeiras.webp" alt="Saveiro branca com cadeiras de madeira na caçamba">
+<figcaption><strong aria-live="polite">01 / 04</strong><button aria-label="Foto anterior" onclick="foto(-1)">←</button><button aria-label="Próxima foto" onclick="foto(1)">→</button></figcaption>
+</figure>
+</section>
+<section id="servicos"><div class="wrap">
+<div class="tag">Serviços</div><h2>O que transportamos</h2>
+<div class="grid">
+<article><svg viewBox="0 0 24 24"><path d="M4 11V7q0-3 3-3h10q3 0 3 3v4M5 19v2m14-2v2M2 17v-5a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v5q0 2-2 2H4q-2 0-2-2Z"/></svg><h3>Móveis</h3><p>Mesas, cadeiras, sofás e outros móveis, da loja ou de uma casa para outra.</p></article>
+<article><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M4 7h16M7 4.5h1m3 0h1"/></svg><h3>Eletrodomésticos</h3><p>Geladeiras, fogões e máquinas de lavar. Informe as medidas para conferir o espaço na caçamba.</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M2 6h20v13H2zM2 12.5h20M12 6v6m-5 1v6m10-6v6"/></svg><h3>Materiais de construção</h3><p>Madeira, pisos e outros materiais para sua obra. Consulte a quantidade e o peso por viagem.</p></article>
+</div></div></section>
+<section id="area"><div><h2>Vai para outra cidade?</h2><p>Atendemos principalmente em Patos. Para viagens, informe a cidade de destino e a data desejada.</p></div><a class="mapa" href="https://share.google/yfYocOwjczIcWWujT">Ver no Google Maps ↗</a></section>
+</main>
+<dialog aria-labelledby="titulo"><form>
+<button type="button" class="fechar" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button>
+<h2 id="titulo">Seu orçamento</h2>
+<label>Retirada<input required placeholder="Bairro ou cidade"></label>
+<label>Entrega<input required placeholder="Bairro ou cidade"></label>
+<label>O que precisa levar?<input required placeholder="Ex. 1 sofá de 2 metros"></label>
+<label>Quando?<input required placeholder="Data ou período"></label>
+<button class="cta">Preparar mensagem</button>
+<output aria-live="polite"></output><div id="acoes" hidden><button type="button" id="copiar">Copiar mensagem</button> · <a href="https://share.google/yfYocOwjczIcWWujT">Abrir Maps ↗</a></div>
+</form></dialog>
+<script src="site.js"></script>
+</body></html>
+
