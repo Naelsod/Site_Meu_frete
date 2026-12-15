@@ -37,12 +37,6 @@ h2{font-size:clamp(32px,3.5vw,48px);letter-spacing:-.05em;margin:14px 0 30px}
 article{background:white;padding:30px;border-radius:16px}
 article p{font-size:16px}
 h3{font-size:22px;letter-spacing:-.04em;margin:20px 0 10px}
-dialog{width:min(440px,94%);padding:28px;border:none;border-radius:18px;color:inherit}
-dialog::backdrop{background:#061528ae}
-dialog h2{font-size:30px}
-.fechar{position:absolute;right:10px;top:10px}
-input{display:block;width:100%;font:inherit;padding:11px;margin:6px 0 14px;border:1px solid #afbaca;border-radius:6px}
-.contato{font-size:15px;margin-top:16px}.contato a{font-weight:bold;white-space:nowrap}
 @media(max-width:800px){
 nav{height:78px;gap:0}
 nav>a:not(.marca,.mapa){display:none}
@@ -54,4 +48,60 @@ p{font-size:17px}
 figure{width:100%;aspect-ratio:1.14}
 .grid{grid-template-columns:1fr}
 #servicos{padding:40px 0}
+}
+
+/* Orçamento */
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(530px,96%);max-width:none;max-height:none;padding:0;border:none;border-radius:20px;color:inherit}
+dialog::backdrop{background:#061528b8}
+#orcamento{--espaco:clamp(15px,4vw,28px);display:flex;flex-direction:column;max-height:94vh;max-height:94dvh}
+.topo,.acoes{padding:16px var(--espaco);flex:none}
+.topo{padding-bottom:0}
+dialog h2{font-size:27px;margin:3px 0 17px}
+.fechar{position:absolute;right:9px;top:9px;font-size:28px}
+dialog ol{list-style:none;padding:0;display:flex;margin:0;gap:5px}
+dialog li{flex:1;color:#526173;font-size:14px;border-bottom:3px solid #e3e9ef;padding:0 0 9px;text-align:center}
+dialog li[aria-current=step]{color:var(--ink);border-color:var(--accent);font-weight:bold}
+.conteudo{overflow:auto;overscroll-behavior:contain;padding:20px var(--espaco);scroll-padding:12px}
+fieldset,legend{min-width:0;border:0;padding:0;margin:0}
+legend,label{font-weight:bold;line-height:1.3}
+.conteudo>fieldset>legend{font-size:22px;letter-spacing:-.035em;outline:none}
+.conteudo>fieldset>label,.conteudo fieldset fieldset{margin-top:17px}
+:where(label:not([hidden])){display:block}
+dialog p,dialog small,dialog em{font:normal 14px/1.4 Arial,sans-serif;color:#526173;letter-spacing:normal}
+dialog p{margin-top:5px}
+dialog small{display:block;margin-top:2px}
+dialog input:not([type=radio]),dialog select,dialog textarea{
+  display:block;width:100%;font:normal 16px Arial;color:var(--ink);background:white;
+  padding:12px 10px;margin-top:6px;border:1px solid #afbaca;border-radius:9px
+}
+dialog textarea{resize:vertical}
+.tipos{display:flex;gap:7px;margin-top:8px}
+.tipos label,.opcao{
+  display:flex;align-items:center;min-height:44px;cursor:pointer;
+  border:1px solid #c4cfd9;border-radius:10px;padding:10px 12px;font-size:15px
+}
+.tipos label{flex:1 0 auto;justify-content:center;position:relative}
+.tipos input{position:absolute;opacity:0}
+.opcao{gap:12px;margin-top:8px}
+.opcao span{color:inherit}
+.opcao input{margin:0;flex:none;width:18px;height:18px;accent-color:#bc4300}
+dialog label:has(input:checked){border-color:#e45513;background:#fff5ed;box-shadow:inset 0 0 0 1px #e45513}
+.tipos label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:1px}
+.acoes{border-top:1px solid #e3e9ef;display:flex;gap:12px}
+.acoes .cta{margin:0;flex:1;justify-content:center;padding:15px 8px;font-size:16px}
+#voltar,#resumo button{font-weight:bold;background:none}
+#resumo>div{margin:14px 0;padding:14px;border-radius:12px;background:#f3f5f7}
+#resumo p{white-space:pre-line;overflow-wrap:anywhere}
+#resumo button{float:right;text-decoration:underline;font-size:14px}
+.contato a{font-weight:bold;white-space:nowrap}
+@media(max-width:480px){
+  dialog{width:100%;border-radius:16px 16px 0 0;margin:auto 0 0}
+  #orcamento{max-height:97dvh}
+  .topo,.acoes{padding-block:12px}
+  .acoes{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .tipos label{padding:8px 4px;font-size:14px}
+  .conteudo{padding-block:15px}
+  dialog h2{font-size:23px;margin-bottom:14px}
+  dialog li{font-size:13px}
 }

@@ -35,15 +35,39 @@
 </div></div></section>
 <section id="area"><div><h2>Vai para outra cidade?</h2><p>Atendemos principalmente em Patos de Minas (MG). Para viagens, informe a cidade de destino e a data desejada.</p></div><a class="mapa" href="https://share.google/yfYocOwjczIcWWujT">Ver no Google Maps ↗</a></section>
 </main>
-<dialog aria-labelledby="titulo"><form>
-<button type="button" class="fechar" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button>
-<h2 id="titulo">Seu orçamento</h2>
-<label>Retirada<input required placeholder="Bairro ou cidade"></label>
-<label>Entrega<input required placeholder="Bairro ou cidade"></label>
-<label>O que precisa levar?<input required placeholder="Ex. 1 sofá de 2 metros"></label>
-<label>Quando?<input required placeholder="Data ou período"></label>
-<button class="cta">Abrir no WhatsApp</button>
-<p class="contato">WhatsApp da Dias · <a href="https://wa.me/5534998194113">(34) 99819-4113</a></p>
-</form></dialog>
+<dialog aria-labelledby="titulo">
+  <form id="orcamento">
+    <div class="topo">
+      <button type="button" class="fechar" aria-label="Fechar orçamento">×</button>
+      <h2 id="titulo" tabindex="-1" autofocus>Seu orçamento</h2>
+      <ol aria-label="Etapas do orçamento">
+        <li>1. Retirada</li>
+        <li>2. Entrega</li>
+        <li>3. Pedido</li>
+      </ol>
+    </div>
+    <div class="conteudo">
+      <fieldset id="pedido" hidden disabled>
+        <legend>O que vamos transportar?</legend>
+        <label>Itens e quantidades
+          <input name="itens" required pattern=".*\S.*" maxlength="200" placeholder="Ex. 1 geladeira de 400 litros">
+        </label>
+        <label>Data ou período desejado
+          <input name="data" required pattern=".*\S.*" maxlength="80" placeholder="Ex. sábado de manhã">
+        </label>
+        <label>Observações (opcional)
+          <textarea name="obs" maxlength="300" rows="2" placeholder="Ex. Há 8 degraus na entrada da casa."></textarea>
+        </label>
+        <div id="resumo"></div>
+        <p>Confira os dados e envie a mensagem no WhatsApp para receber o valor do frete.</p>
+        <p class="contato">Dias · <a href="https://wa.me/5534998194113">(34) 99819-4113</a></p>
+      </fieldset>
+    </div>
+    <div class="acoes">
+      <button type="button" id="voltar">Voltar</button>
+      <button type="submit" class="cta">Continuar</button>
+    </div>
+  </form>
+</dialog>
 <script src="site.js"></script>
 </body></html>
