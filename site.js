@@ -16,22 +16,7 @@ const form = document.querySelector('form')
 form.onsubmit = event => {
   event.preventDefault()
   const [de, para, carga, data] = [...form.querySelectorAll('input')].map(input => input.value.trim())
-  const texto = 'Olá! Vim pelo site da Dias. Quanto fica o frete de ' + carga + ' de ' + de + ' para ' + para + ' em ' + data + '?'
-  form.querySelector('output').textContent = texto + '\n\nMensagem preparada. Para enviar, use o contato no Google Maps.'
-}
-const acoes = document.querySelector('#acoes')
-const copiar = document.querySelector('#copiar')
-form.addEventListener('submit', () => { acoes.hidden = false })
-form.oninput = () => {
-  form.querySelector('output').textContent = ''
-  acoes.hidden = true
-  copiar.textContent = 'Copiar mensagem'
-}
-copiar.onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(form.querySelector('output').textContent.split('\n')[0])
-    copiar.textContent = 'Copiado!'
-  } catch {
-    copiar.textContent = 'Selecione e copie o texto acima'
-  }
+  const texto = 'Olá! Vim pelo site da Dias. Quanto fica o frete de ' + carga + ' de ' + de + ' para ' + para + '? Data desejada: ' + data
+  const contato = form.querySelector('.contato a')
+  window.location.assign(contato.href + '?text=' + encodeURIComponent(texto))
 }

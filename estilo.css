@@ -42,7 +42,7 @@ dialog::backdrop{background:#061528ae}
 dialog h2{font-size:30px}
 .fechar{position:absolute;right:10px;top:10px}
 input{display:block;width:100%;font:inherit;padding:11px;margin:6px 0 14px;border:1px solid #afbaca;border-radius:6px}
-output{white-space:pre-line;overflow-wrap:anywhere;display:block;margin-top:15px}
+.contato{font-size:15px;margin-top:16px}.contato a{font-weight:bold;white-space:nowrap}
 @media(max-width:800px){
 nav{height:78px;gap:0}
 nav>a:not(.marca,.mapa){display:none}
@@ -55,4 +55,3 @@ figure{width:100%;aspect-ratio:1.14}
 .grid{grid-template-columns:1fr}
 #servicos{padding:40px 0}
 }
-#acoes{margin-top:15px;font-weight:bold}#copiar{padding:10px;border-radius:6px}
