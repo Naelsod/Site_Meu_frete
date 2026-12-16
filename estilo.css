@@ -32,6 +32,15 @@ figcaption button,.fechar{width:44px;height:44px;background:white;color:var(--in
 figcaption button:hover{background:var(--accent)}
 #servicos{background:#f3f5f7;padding:64px 0}
 #area p{max-width:650px}
+#avaliar{background:var(--ink);color:white;text-align:center;padding:clamp(38px,5vw,64px) 0}
+.estrelas{color:#ffbe36;font-size:26px;letter-spacing:4px;line-height:1}
+#avaliar h2{margin:16px 0 10px;text-wrap:balance;font-size:clamp(28px,3vw,40px)}
+#avaliar p{color:#dce5ef;max-width:600px;margin:auto;text-wrap:balance;font-size:17px}
+#avaliar a{display:inline-flex;align-items:center;gap:12px;background:white;color:var(--ink);font-weight:bold;padding:15px 21px;border-radius:10px;margin-top:24px}
+#avaliar svg{width:23px;height:23px;stroke:none}
+#avaliar span{color:inherit;font-size:19px}
+#avaliar a:hover{background:#fff2e9;color:#a43600}
+#avaliar a:focus-visible{outline:3px solid #ffbe36;outline-offset:5px}
 .atalhos,.redes{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .atalhos{margin-top:31px}
 .atalhos .cta{margin:0}
