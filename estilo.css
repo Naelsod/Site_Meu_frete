@@ -32,7 +32,41 @@ figcaption button,.fechar{width:44px;height:44px;background:white;color:var(--in
 figcaption button:hover{background:var(--accent)}
 #servicos{background:#f3f5f7;padding:64px 0}
 #area p{max-width:650px}
-.whatsapp{display:inline-block;font-size:17px;font-weight:bold;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
+.atalhos,.redes{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.atalhos{margin-top:31px}
+.atalhos .cta{margin:0}
+.whatsapp{--cor:#087b46;--fundo:linear-gradient(150deg,#18bc65,#008655)}
+.instagram{--cor:#b32169;--fundo:radial-gradient(circle at 16% 106%,#ffcc55 3%,#ff622e 28%,#df1870 55%,#853ac9 83%,#5354cf)}
+.atalhos a,.redes a{display:flex;align-items:center;justify-content:center;border-radius:12px}
+.atalhos a{width:58px;height:58px;background:var(--fundo);color:white;box-shadow:0 3px 7px #10243b1a}
+.atalhos svg,.redes svg{stroke:currentColor;stroke-width:1.9;width:30px;height:30px}
+.atalhos a:hover{filter:brightness(.9)}
+.atalhos a:focus-visible,.redes a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .atalhos a{transition:transform .18s,filter .18s}
+  .atalhos a:hover{transform:translateY(-2px)}
+}
+.redes{margin-top:18px}
+.redes a{min-height:46px;gap:9px;padding:9px 14px;border:1px solid #dae1ea;font-size:15px;font-weight:bold}
+.redes svg{width:23px;height:23px;color:var(--cor)}
+.redes a:hover{color:var(--cor);border-color:currentColor}
+@media(max-width:940px){
+  .atalhos{gap:9px;margin-top:22px}
+  .atalhos a{width:50px;height:50px}
+  .atalhos svg{width:27px;height:27px}
+  .atalhos .cta{padding:13px 16px;gap:12px;font-size:16px}
+}
+@media(max-width:480px){
+  .atalhos .cta{flex:auto;justify-content:center;padding-inline:8px;gap:6px;font-size:15px}
+  .redes{gap:8px}
+  .redes a{padding-inline:9px;font-size:14px;gap:6px}
+}
+@media(max-width:350px){
+  .atalhos .cta{min-height:50px}
+  .atalhos b{display:none}
+  .redes a{flex:1 0 100%}
+  nav .mapa{padding-inline:7px;font-size:13px}
+}
 footer{text-align:center;border-top:1px solid #e3e9ef;padding:14px}
 #preferencias{background:none;text-decoration:underline;color:#526173;padding:10px}
 #privacidade{position:fixed;z-index:2;right:12px;bottom:12px;background:white;border:1px solid #c4cfd9;box-shadow:0 6px 32px #10243b26;border-radius:14px;padding:16px;width:min(404px,calc(100% - 24px));max-height:45dvh;overflow:auto}
