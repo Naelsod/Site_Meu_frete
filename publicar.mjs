@@ -1,15 +1,14 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
-// Gera somente os arquivos públicos do domínio próprio, sem alterar o GitHub Pages.
-const anterior = 'https://naelsod.github.io/Site_Meu_frete/'
+// O GitHub Pages apenas redireciona. O domínio próprio é a versão oficial.
 const site = 'https://www.diasfretes.com.br/'
 mkdirSync('dist/fotos', { recursive: true })
 for (const arquivo of ['index.html', 'sitemap.xml']) {
-  const texto = readFileSync(arquivo, 'utf8').replaceAll(anterior, site)
-  if (!texto.includes(site)) throw new Error('Confira o domínio em ' + arquivo)
+  const texto = readFileSync(arquivo, 'utf8')
+  if (!texto.includes(site) || texto.includes('naelsod.github.io')) throw new Error('Confira o domínio em ' + arquivo)
   writeFileSync('dist/' + arquivo, texto)
 }
-for (const arquivo of ['site.js', 'estilo.css', 'fotos/madeira.webp', 'fotos/caixas.webp',
+for (const arquivo of ['site.js', 'estilo.css', 'icone.png', 'fotos/madeira.webp', 'fotos/caixas.webp',
   'fotos/cadeiras.webp', 'fotos/moveis.webp']) {
   copyFileSync(arquivo, 'dist/' + arquivo)
 }
