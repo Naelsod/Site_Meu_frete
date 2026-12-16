@@ -163,6 +163,7 @@ mostrar(0)
 
 // O Analytics só é carregado no site publicado, depois da escolha do visitante.
 const idAnalytics = 'G-3CXCCW0NN5'
+const paginaOficial = new URL(document.querySelector('link[rel=canonical]').href)
 const chave = 'dias-estatisticas-v1'
 const avisoPrivacidade = document.querySelector('#privacidade')
 let medindo = false
@@ -179,8 +180,8 @@ function iniciarMedicao() {
   })
   gtag('js', new Date())
   gtag('config', idAnalytics, {
-    page_location: document.querySelector('link[rel=canonical]').href,
-    cookie_domain: 'none', cookie_path: '/Site_Meu_frete/',
+    page_location: paginaOficial.href,
+    cookie_domain: 'none', cookie_path: paginaOficial.pathname,
     cookie_prefix: 'dias', allow_google_signals: false,
     allow_ad_personalization_signals: false
   })
@@ -199,12 +200,12 @@ function preferencia(escolha) {
   window['ga-disable-' + idAnalytics] = true
   for (const item of document.cookie.split('; ')) {
     const nome = item.split('=')[0]
-    if (nome.startsWith('dias_')) document.cookie = nome + '=; Max-Age=0; Path=/Site_Meu_frete/'
+    if (nome.startsWith('dias_')) document.cookie = nome + '=; Max-Age=0; Path=' + paginaOficial.pathname
   }
   location.reload()
 }
 
-if (location.origin === 'https://naelsod.github.io' && location.pathname.startsWith('/Site_Meu_frete/')) {
+if (location.origin === paginaOficial.origin && location.pathname.startsWith(paginaOficial.pathname)) {
   document.querySelector('footer').hidden = false
   document.querySelector('#preferencias').onclick = () => { avisoPrivacidade.hidden = false }
   document.querySelector('#aceitar').onclick = () => preferencia('sim')
