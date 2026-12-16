@@ -161,6 +161,16 @@ form.onsubmit = event => {
 }
 mostrar(0)
 
+// Link da saudação do WhatsApp Business. Fechar volta ao site sem perder o pedido.
+const janelaOrcamento = form.closest('dialog')
+if (/^\/orcamento(?:\.html|\/)?$/.test(location.pathname)) {
+  janelaOrcamento.showModal()
+  janelaOrcamento.addEventListener('close', () => {
+    history.replaceState(null, '', '/' + location.search)
+    document.title = 'Fretes em Patos de Minas e região | Dias Fretes e Transportes'
+  }, { once: true })
+}
+
 // O Analytics só é carregado no site publicado, depois da escolha do visitante.
 const idAnalytics = 'G-3CXCCW0NN5'
 const paginaOficial = new URL(document.querySelector('link[rel=canonical]').href)

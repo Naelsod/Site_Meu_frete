@@ -14,4 +14,12 @@ for (const arquivo of ['site.js', 'estilo.css', 'fotos/madeira.webp', 'fotos/cai
   copyFileSync(arquivo, 'dist/' + arquivo)
 }
 writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + site + 'sitemap.xml\n')
-writeFileSync('dist/_redirects', 'https://diasfretes.com.br/* ' + site + ':splat 301\n')
+// O Pages serve orcamento.html no endereço curto /orcamento.
+const orcamento = readFileSync('dist/index.html', 'utf8')
+  .replace('<head>', '<head>\n<meta name="robots" content="noindex">')
+  .replace(/<title>.*?<\/title>/, '<title>Orçamento de frete | Dias Fretes e Transportes</title>')
+  .replace(/<meta property="og:title".*?>/, '<meta property="og:title" content="Peça seu orçamento de frete | Dias Fretes e Transportes">')
+  .replace(/<meta property="og:description".*?>/, '<meta property="og:description" content="Informe a retirada, a entrega e os itens. Depois, envie o pedido pelo WhatsApp.">')
+  .replace(/<meta property="og:url".*?>/, '<meta property="og:url" content="' + site + 'orcamento">')
+writeFileSync('dist/orcamento.html', orcamento)
+writeFileSync('dist/_redirects', 'https://diasfretes.com.br/* ' + site + ':splat 301\n/orcamento/ /orcamento 301\n')
