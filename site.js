@@ -157,6 +157,89 @@ form.onsubmit = event => {
     ...paradas.map(parada => '*' + parada.nome + '*\n' + detalhes(parada).join('\n')),
     dados.get('obs').trim() && 'Observações: ' + dados.get('obs').trim()
   ].filter(Boolean).join('\n\n')
-  window.location.assign(form.querySelector('.contato a').href + '?text=' + encodeURIComponent(texto))
+  abrirWhatsApp(form.querySelector('.contato a').href + '?text=' + encodeURIComponent(texto), 'orcamento')
 }
 mostrar(0)
+
+// O Analytics só é carregado no site publicado, depois da escolha do visitante.
+const idAnalytics = 'G-3CXCCW0NN5'
+const chave = 'dias-estatisticas-v1'
+const avisoPrivacidade = document.querySelector('#privacidade')
+let medindo = false
+function gtag() { window.dataLayer.push(arguments) }
+
+function iniciarMedicao() {
+  if (medindo) return
+  medindo = true
+  window['ga-disable-' + idAnalytics] = false
+  window.dataLayer = window.dataLayer || []
+  gtag('consent', 'default', {
+    analytics_storage: 'granted', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  })
+  gtag('js', new Date())
+  gtag('config', idAnalytics, {
+    page_location: document.querySelector('link[rel=canonical]').href,
+    cookie_domain: 'none', cookie_path: '/Site_Meu_frete/',
+    cookie_prefix: 'dias', allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  })
+  const script = document.createElement('script')
+  script.async = true
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + idAnalytics
+  document.head.append(script)
+}
+
+function preferencia(escolha) {
+  avisoPrivacidade.hidden = true
+  try { localStorage.setItem(chave, escolha) } catch { /* Navegação sem armazenamento */ }
+  if (escolha === 'sim') return iniciarMedicao()
+  if (!medindo) return
+  medindo = false
+  window['ga-disable-' + idAnalytics] = true
+  for (const item of document.cookie.split('; ')) {
+    const nome = item.split('=')[0]
+    if (nome.startsWith('dias_')) document.cookie = nome + '=; Max-Age=0; Path=/Site_Meu_frete/'
+  }
+  location.reload()
+}
+
+if (location.origin === 'https://naelsod.github.io' && location.pathname.startsWith('/Site_Meu_frete/')) {
+  document.querySelector('footer').hidden = false
+  document.querySelector('#preferencias').onclick = () => { avisoPrivacidade.hidden = false }
+  document.querySelector('#aceitar').onclick = () => preferencia('sim')
+  document.querySelector('#recusar').onclick = () => preferencia('nao')
+  let escolha
+  try { escolha = localStorage.getItem(chave) } catch { /* Perguntar nesta visita */ }
+  if (escolha === 'sim') iniciarMedicao()
+  else if (escolha !== 'nao') avisoPrivacidade.hidden = false
+}
+
+// O endereço de destino pode conter a mensagem do cliente. Só a origem do clique
+// é enviada ao Analytics. O tempo limite preserva o contato se a tag for bloqueada.
+function abrirWhatsApp(destino, origem) {
+  if (!medindo) return location.assign(destino)
+  let navegou = false
+  const seguir = () => {
+    if (navegou) return
+    navegou = true
+    location.assign(destino)
+  }
+  setTimeout(seguir, 500)
+  gtag('event', 'whatsapp_click', {
+    method: origem, transport_type: 'beacon', event_callback: seguir, event_timeout: 450
+  })
+}
+
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!medindo) return
+    const origem = link.closest('form') ? 'telefone_formulario' : 'contato_direto'
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      gtag('event', 'whatsapp_click', { method: origem })
+      return
+    }
+    event.preventDefault()
+    abrirWhatsApp(link.href, origem)
+  })
+})
