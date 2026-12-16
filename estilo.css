@@ -33,6 +33,14 @@ figcaption button:hover{background:var(--accent)}
 #servicos{background:#f3f5f7;padding:64px 0}
 #area p{max-width:650px}
 .whatsapp{display:inline-block;font-size:17px;font-weight:bold;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
+footer{text-align:center;border-top:1px solid #e3e9ef;padding:14px}
+#preferencias{background:none;text-decoration:underline;color:#526173;padding:10px}
+#privacidade{position:fixed;z-index:2;right:12px;bottom:12px;background:white;border:1px solid #c4cfd9;box-shadow:0 6px 32px #10243b26;border-radius:14px;padding:16px;width:min(404px,calc(100% - 24px));max-height:45dvh;overflow:auto}
+#privacidade p,#privacidade a{font-size:14px;line-height:1.4}
+#privacidade div{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#privacidade a{text-decoration:underline;margin-right:auto}
+#privacidade button{border-radius:8px;padding:12px;font-size:14px;background:#edf1f6;font-weight:bold}
+#privacidade #aceitar{background:var(--ink);color:white}
 .wrap .tag:before{content:'';width:32px;height:3px;background:var(--accent)}
 h2{font-size:clamp(32px,3.5vw,48px);letter-spacing:-.05em;margin:14px 0 30px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -107,3 +115,4 @@ dialog label:has(input:checked){border-color:#e45513;background:#fff5ed;box-shad
   dialog h2{font-size:23px;margin-bottom:14px}
   dialog li{font-size:13px}
 }
+body:has(#privacidade:not([hidden])) footer{padding-bottom:min(45dvh,260px)}
